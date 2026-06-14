@@ -727,7 +727,7 @@ components:
 
     EmpleadoStats:
       type: object
-      required: [id_emple, nombre_emple, cargo_nombre, total_mantenimientos, completados, en_proceso]
+      required: [id_emple, nombre_emple, cargo_nombre, total_mantenimientos, completados, en_proceso, pendientes]
       properties:
         id_emple: { type: integer }
         nombre_emple: { type: string }
@@ -735,6 +735,7 @@ components:
         total_mantenimientos: { type: integer }
         completados: { type: integer }
         en_proceso: { type: integer }
+        pendientes: { type: integer }
 
     HabitacionEstado:
       type: object

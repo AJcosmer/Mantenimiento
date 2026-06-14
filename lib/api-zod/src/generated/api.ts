@@ -492,7 +492,8 @@ export const GetEmpleadosActivosResponseItem = zod.object({
   "cargo_nombre": zod.string().nullable(),
   "total_mantenimientos": zod.number(),
   "completados": zod.number(),
-  "en_proceso": zod.number()
+  "en_proceso": zod.number(),
+  "pendientes": zod.number()
 })
 export const GetEmpleadosActivosResponse = zod.array(GetEmpleadosActivosResponseItem)
 

@@ -137,7 +137,7 @@ export default function EmpleadosPage() {
                     </div>
                   )}
                   {s && (
-                    <div className="grid grid-cols-3 gap-2 pt-2 border-t border-border">
+                    <div className="grid grid-cols-4 gap-2 pt-2 border-t border-border">
                       <div className="text-center">
                         <p className="text-lg font-bold text-foreground">{(s as Record<string, unknown>).total_mantenimientos as number}</p>
                         <p className="text-xs text-muted-foreground">Total</p>
@@ -149,6 +149,10 @@ export default function EmpleadosPage() {
                       <div className="text-center">
                         <p className="text-lg font-bold text-blue-600">{(s as Record<string, unknown>).en_proceso as number}</p>
                         <p className="text-xs text-muted-foreground">En proceso</p>
+                      </div>
+                      <div className="text-center">
+                        <p className="text-lg font-bold text-amber-600">{(s as Record<string, unknown>).pendientes as number}</p>
+                        <p className="text-xs text-muted-foreground">Pendientes</p>
                       </div>
                     </div>
                   )}

@@ -180,6 +180,7 @@ export interface EmpleadoStats {
   total_mantenimientos: number;
   completados: number;
   en_proceso: number;
+  pendientes: number;
 }
 
 export interface HabitacionEstado {
