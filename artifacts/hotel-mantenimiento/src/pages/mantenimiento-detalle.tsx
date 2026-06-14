@@ -172,7 +172,7 @@ export default function MantenimientoDetallePage() {
                           </span>
                           <span className="text-xs text-muted-foreground">{new Date(h.fecha_hima as string).toLocaleString("es-ES")}</span>
                         </div>
-                        {h.observacion_hima && (
+                        {!!(h.observacion_hima as string | null) && (
                           <p className="text-sm text-foreground mt-1">{h.observacion_hima as string}</p>
                         )}
                         <p className="text-xs text-muted-foreground mt-1">por {h.nombre_emple as string}</p>

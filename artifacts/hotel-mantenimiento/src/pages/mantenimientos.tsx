@@ -24,7 +24,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Plus, Trash2, Pencil, Eye, Wrench, Filter } from "lucide-react";
+import { Plus, Trash2, Pencil, Eye, Wrench, Filter, Timer } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const mantSchema = z.object({
@@ -182,6 +182,9 @@ export default function MantenimientosPage() {
                     <th className="text-left py-3 px-3 font-semibold text-muted-foreground">Empleado</th>
                     <th className="text-left py-3 px-3 font-semibold text-muted-foreground">Descripción</th>
                     <th className="text-left py-3 px-3 font-semibold text-muted-foreground">Estado</th>
+                    <th className="text-left py-3 px-3 font-semibold text-muted-foreground">
+                      <span className="flex items-center gap-1"><Timer className="h-3.5 w-3.5" />Duración</span>
+                    </th>
                     <th className="text-right py-3 px-3 font-semibold text-muted-foreground">Acciones</th>
                   </tr>
                 </thead>
@@ -197,6 +200,16 @@ export default function MantenimientosPage() {
                         <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${getEstadoClass(m.estado_nombre as string)}`}>
                           {m.estado_nombre as string}
                         </span>
+                      </td>
+                      <td className="py-3 px-3 text-sm">
+                        {(m.duracion_horas as number | null) != null ? (
+                          <span className="flex items-center gap-1 text-green-700 font-medium">
+                            <Timer className="h-3.5 w-3.5" />
+                            {(m.duracion_horas as number).toFixed(1)}h
+                          </span>
+                        ) : (
+                          <span className="text-muted-foreground">—</span>
+                        )}
                       </td>
                       <td className="py-3 px-3">
                         <div className="flex items-center justify-end gap-2">
@@ -216,7 +229,7 @@ export default function MantenimientosPage() {
                     </tr>
                   ))}
                   {(!mantenimientos || (mantenimientos as unknown[]).length === 0) && (
-                    <tr><td colSpan={7} className="text-center py-12 text-muted-foreground">
+                    <tr><td colSpan={8} className="text-center py-12 text-muted-foreground">
                       <Wrench className="h-8 w-8 mx-auto mb-2 opacity-30" />
                       No hay mantenimientos registrados
                     </td></tr>

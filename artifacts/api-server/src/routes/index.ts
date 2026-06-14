@@ -7,6 +7,7 @@ import mantenimientosRouter from "./mantenimientos";
 import historialRouter from "./historial";
 import dashboardRouter from "./dashboard";
 import reportesRouter from "./reportes";
+import alertasRouter from "./alertas";
 
 const router: IRouter = Router();
 
@@ -18,5 +19,6 @@ router.use(mantenimientosRouter);
 router.use(historialRouter);
 router.use(dashboardRouter);
 router.use(reportesRouter);
+router.use(alertasRouter);
 
 export default router;

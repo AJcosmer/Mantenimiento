@@ -130,7 +130,7 @@ export default function EmpleadosPage() {
                   </div>
                 </CardHeader>
                 <CardContent className="pt-0 space-y-3">
-                  {e.telefono_emple && (
+                  {!!(e.telefono_emple as string | null) && (
                     <div className="flex items-center gap-2 text-sm text-muted-foreground">
                       <Phone className="h-3.5 w-3.5" />
                       {e.telefono_emple as string}

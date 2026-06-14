@@ -5,6 +5,23 @@
  * Hotel Maintenance Management System API
  * OpenAPI spec version: 0.1.0
  */
+export interface Alerta {
+  id_alerta: number;
+  id_mant: number;
+  tipo_alerta: string;
+  mensaje: string;
+  fecha_alerta: string;
+  activa: number;
+  /** @nullable */
+  numero_habi?: number | null;
+  /** @nullable */
+  nombre_emple?: string | null;
+  /** @nullable */
+  estado_nombre?: string | null;
+  /** @nullable */
+  duracion_horas?: number | null;
+}
+
 export interface HealthStatus {
   status: string;
 }
@@ -215,6 +232,13 @@ id_emple?: number;
 
 export type GetActividadRecienteParams = {
 limite?: number;
+};
+
+export type ListAlertasParams = {
+/**
+ * Filter by active status: 1=active, 0=resolved
+ */
+activa?: number;
 };
 
 export type GetReporteMantenimientosParams = {

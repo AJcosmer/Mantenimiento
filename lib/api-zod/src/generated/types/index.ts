@@ -7,6 +7,7 @@
  */
 
 export * from './actividadItem';
+export * from './alerta';
 export * from './conteoEstado';
 export * from './dashboardResumen';
 export * from './empleado';
@@ -24,6 +25,7 @@ export * from './healthStatus';
 export * from './historialInput';
 export * from './historialMantenimiento';
 export * from './historialUpdate';
+export * from './listAlertasParams';
 export * from './listHistorialParams';
 export * from './listMaestraParams';
 export * from './listMantenimientosParams';

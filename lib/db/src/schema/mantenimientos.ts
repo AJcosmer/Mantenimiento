@@ -1,4 +1,4 @@
-import { pgTable, integer, varchar, serial, timestamp } from "drizzle-orm/pg-core";
+import { pgTable, integer, varchar, serial, timestamp, real } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod/v4";
 
@@ -9,6 +9,7 @@ export const mantenimientosTable = pgTable("mantenimientos", {
   id_habi: integer("id_habi").notNull(),
   id_emple: integer("id_emple").notNull(),
   id_estado_maes: integer("id_estado_maes").notNull(),
+  duracion_horas: real("duracion_horas"),
 });
 
 export const insertMantenimientoSchema = createInsertSchema(mantenimientosTable).omit({ id_mant: true });
