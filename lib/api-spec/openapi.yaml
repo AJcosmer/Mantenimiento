@@ -1,22 +1,35 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Hotel Maintenance Management System API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: maestra
+    description: Master catalog table
+  - name: habitaciones
+    description: Hotel rooms
+  - name: empleados
+    description: Employees
+  - name: mantenimientos
+    description: Maintenance records
+  - name: historial
+    description: Maintenance history
+  - name: dashboard
+    description: Dashboard and analytics
+  - name: reportes
+    description: PDF reports
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,13 +37,712 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  # ── MAESTRA ──────────────────────────────────────────────────────────────────
+  /maestra:
+    get:
+      operationId: listMaestra
+      tags: [maestra]
+      summary: List all master records
+      parameters:
+        - name: tipo_maes
+          in: query
+          schema: { type: string }
+          description: Filter by type (e.g. TIPO_HABITACION, ESTADO_MANT, CARGO, CANDIDATO)
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Maestra" }
+    post:
+      operationId: createMaestra
+      tags: [maestra]
+      summary: Create master record
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MaestraInput" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Maestra" }
+
+  /maestra/{id}:
+    get:
+      operationId: getMaestra
+      tags: [maestra]
+      summary: Get a master record by ID
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Maestra" }
+        "404":
+          description: Not found
+    put:
+      operationId: updateMaestra
+      tags: [maestra]
+      summary: Update master record
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MaestraUpdate" }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Maestra" }
+    delete:
+      operationId: deleteMaestra
+      tags: [maestra]
+      summary: Delete master record
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        "204": { description: Deleted }
+
+  # ── HABITACIONES ─────────────────────────────────────────────────────────────
+  /habitaciones:
+    get:
+      operationId: listHabitaciones
+      tags: [habitaciones]
+      summary: List all rooms
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Habitacion" }
+    post:
+      operationId: createHabitacion
+      tags: [habitaciones]
+      summary: Create a room
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/HabitacionInput" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Habitacion" }
+
+  /habitaciones/{id}:
+    get:
+      operationId: getHabitacion
+      tags: [habitaciones]
+      summary: Get a room by ID
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Habitacion" }
+        "404": { description: Not found }
+    put:
+      operationId: updateHabitacion
+      tags: [habitaciones]
+      summary: Update a room
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/HabitacionUpdate" }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Habitacion" }
+    delete:
+      operationId: deleteHabitacion
+      tags: [habitaciones]
+      summary: Delete a room
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        "204": { description: Deleted }
+
+  # ── EMPLEADOS ─────────────────────────────────────────────────────────────────
+  /empleados:
+    get:
+      operationId: listEmpleados
+      tags: [empleados]
+      summary: List all employees
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Empleado" }
+    post:
+      operationId: createEmpleado
+      tags: [empleados]
+      summary: Create an employee
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/EmpleadoInput" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Empleado" }
+
+  /empleados/{id}:
+    get:
+      operationId: getEmpleado
+      tags: [empleados]
+      summary: Get an employee by ID
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Empleado" }
+        "404": { description: Not found }
+    put:
+      operationId: updateEmpleado
+      tags: [empleados]
+      summary: Update an employee
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/EmpleadoUpdate" }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Empleado" }
+    delete:
+      operationId: deleteEmpleado
+      tags: [empleados]
+      summary: Delete an employee
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        "204": { description: Deleted }
+
+  # ── MANTENIMIENTOS ────────────────────────────────────────────────────────────
+  /mantenimientos:
+    get:
+      operationId: listMantenimientos
+      tags: [mantenimientos]
+      summary: List all maintenance records
+      parameters:
+        - { name: id_habi, in: query, schema: { type: integer } }
+        - { name: id_emple, in: query, schema: { type: integer } }
+        - { name: id_estado_maes, in: query, schema: { type: integer } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Mantenimiento" }
+    post:
+      operationId: createMantenimiento
+      tags: [mantenimientos]
+      summary: Create a maintenance record
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MantenimientoInput" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Mantenimiento" }
+
+  /mantenimientos/{id}:
+    get:
+      operationId: getMantenimiento
+      tags: [mantenimientos]
+      summary: Get a maintenance record
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Mantenimiento" }
+        "404": { description: Not found }
+    put:
+      operationId: updateMantenimiento
+      tags: [mantenimientos]
+      summary: Update a maintenance record
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MantenimientoUpdate" }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Mantenimiento" }
+    delete:
+      operationId: deleteMantenimiento
+      tags: [mantenimientos]
+      summary: Delete a maintenance record
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        "204": { description: Deleted }
+
+  /mantenimientos/{id}/historial:
+    get:
+      operationId: getMantenimientoHistorial
+      tags: [mantenimientos]
+      summary: Get full history for a maintenance record
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/HistorialMantenimiento" }
+
+  # ── HISTORIAL MANTENIMIENTO ───────────────────────────────────────────────────
+  /historial:
+    get:
+      operationId: listHistorial
+      tags: [historial]
+      summary: List all maintenance history entries
+      parameters:
+        - { name: id_mant, in: query, schema: { type: integer } }
+        - { name: id_emple, in: query, schema: { type: integer } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/HistorialMantenimiento" }
+    post:
+      operationId: createHistorial
+      tags: [historial]
+      summary: Add a history entry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/HistorialInput" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/HistorialMantenimiento" }
+
+  /historial/{id}:
+    get:
+      operationId: getHistorial
+      tags: [historial]
+      summary: Get a history entry
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/HistorialMantenimiento" }
+        "404": { description: Not found }
+    put:
+      operationId: updateHistorial
+      tags: [historial]
+      summary: Update a history entry
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/HistorialUpdate" }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/HistorialMantenimiento" }
+    delete:
+      operationId: deleteHistorial
+      tags: [historial]
+      summary: Delete a history entry
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        "204": { description: Deleted }
+
+  # ── DASHBOARD ─────────────────────────────────────────────────────────────────
+  /dashboard/resumen:
+    get:
+      operationId: getDashboardResumen
+      tags: [dashboard]
+      summary: Dashboard summary - totals and key stats
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/DashboardResumen" }
+
+  /dashboard/mantenimientos-por-estado:
+    get:
+      operationId: getMantenimientosPorEstado
+      tags: [dashboard]
+      summary: Maintenance count grouped by status
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/ConteoEstado" }
+
+  /dashboard/actividad-reciente:
+    get:
+      operationId: getActividadReciente
+      tags: [dashboard]
+      summary: Recent maintenance activity feed
+      parameters:
+        - { name: limite, in: query, schema: { type: integer, default: 10 } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/ActividadItem" }
+
+  /dashboard/empleados-activos:
+    get:
+      operationId: getEmpleadosActivos
+      tags: [dashboard]
+      summary: Employees with maintenance count stats
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/EmpleadoStats" }
+
+  /dashboard/habitaciones-estado:
+    get:
+      operationId: getHabitacionesEstado
+      tags: [dashboard]
+      summary: Rooms with their current maintenance status
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/HabitacionEstado" }
+
+  # ── REPORTES ──────────────────────────────────────────────────────────────────
+  /reportes/mantenimientos:
+    get:
+      operationId: getReporteMantenimientos
+      tags: [reportes]
+      summary: PDF report of maintenance records
+      parameters:
+        - { name: desde, in: query, schema: { type: string, format: date } }
+        - { name: hasta, in: query, schema: { type: string, format: date } }
+        - { name: id_estado_maes, in: query, schema: { type: integer } }
+        - { name: id_emple, in: query, schema: { type: integer } }
+        - { name: id_habi, in: query, schema: { type: integer } }
+      responses:
+        "200":
+          description: PDF file
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+
+  /reportes/historial:
+    get:
+      operationId: getReporteHistorial
+      tags: [reportes]
+      summary: PDF report of maintenance history
+      parameters:
+        - { name: desde, in: query, schema: { type: string, format: date } }
+        - { name: hasta, in: query, schema: { type: string, format: date } }
+        - { name: id_mant, in: query, schema: { type: integer } }
+      responses:
+        "200":
+          description: PDF file
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+
+  /reportes/empleados:
+    get:
+      operationId: getReporteEmpleados
+      tags: [reportes]
+      summary: PDF report of employee maintenance statistics
+      responses:
+        "200":
+          description: PDF file
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+
 components:
   schemas:
     HealthStatus:
       type: object
+      required: [status]
       properties:
-        status:
-          type: string
-      required:
-        - status
+        status: { type: string }
 
+    # ── MAESTRA ─────────────────────────────────────────────────────────────────
+    Maestra:
+      type: object
+      required: [id_maes, tipo_maes, descripcion_maes]
+      properties:
+        id_maes: { type: integer }
+        tipo_maes: { type: string }
+        descripcion_maes: { type: string }
+        id_depen_maes: { type: ["integer", "null"] }
+
+    MaestraInput:
+      type: object
+      required: [tipo_maes, descripcion_maes]
+      properties:
+        tipo_maes: { type: string, minLength: 1 }
+        descripcion_maes: { type: string, minLength: 1 }
+        id_depen_maes: { type: ["integer", "null"] }
+
+    MaestraUpdate:
+      type: object
+      properties:
+        tipo_maes: { type: string, minLength: 1 }
+        descripcion_maes: { type: string, minLength: 1 }
+        id_depen_maes: { type: ["integer", "null"] }
+
+    # ── HABITACIONES ────────────────────────────────────────────────────────────
+    Habitacion:
+      type: object
+      required: [id_habi, numero_habi, id_tiha]
+      properties:
+        id_habi: { type: integer }
+        numero_habi: { type: integer }
+        id_tiha: { type: integer }
+        tipo_nombre: { type: ["string", "null"] }
+
+    HabitacionInput:
+      type: object
+      required: [numero_habi, id_tiha]
+      properties:
+        numero_habi: { type: integer }
+        id_tiha: { type: integer }
+
+    HabitacionUpdate:
+      type: object
+      properties:
+        numero_habi: { type: integer }
+        id_tiha: { type: integer }
+
+    # ── EMPLEADO ────────────────────────────────────────────────────────────────
+    Empleado:
+      type: object
+      required: [id_emple, nombre_emple, id_cand, id_cargo]
+      properties:
+        id_emple: { type: integer }
+        nombre_emple: { type: string }
+        telefono_emple: { type: ["string", "null"] }
+        id_cand: { type: integer }
+        id_cargo: { type: integer }
+        candidato_nombre: { type: ["string", "null"] }
+        cargo_nombre: { type: ["string", "null"] }
+
+    EmpleadoInput:
+      type: object
+      required: [nombre_emple, id_cand, id_cargo]
+      properties:
+        nombre_emple: { type: string, minLength: 1 }
+        telefono_emple: { type: string }
+        id_cand: { type: integer }
+        id_cargo: { type: integer }
+
+    EmpleadoUpdate:
+      type: object
+      properties:
+        nombre_emple: { type: string, minLength: 1 }
+        telefono_emple: { type: ["string", "null"] }
+        id_cand: { type: integer }
+        id_cargo: { type: integer }
+
+    # ── MANTENIMIENTOS ──────────────────────────────────────────────────────────
+    Mantenimiento:
+      type: object
+      required: [id_mant, fecha_mant, id_habi, id_emple, id_estado_maes]
+      properties:
+        id_mant: { type: integer }
+        fecha_mant: { type: string, format: date-time }
+        descripcion_mant: { type: ["string", "null"] }
+        id_habi: { type: integer }
+        id_emple: { type: integer }
+        id_estado_maes: { type: integer }
+        numero_habi: { type: ["integer", "null"] }
+        nombre_emple: { type: ["string", "null"] }
+        estado_nombre: { type: ["string", "null"] }
+
+    MantenimientoInput:
+      type: object
+      required: [fecha_mant, id_habi, id_emple, id_estado_maes]
+      properties:
+        fecha_mant: { type: string, format: date-time }
+        descripcion_mant: { type: string }
+        id_habi: { type: integer }
+        id_emple: { type: integer }
+        id_estado_maes: { type: integer }
+
+    MantenimientoUpdate:
+      type: object
+      properties:
+        fecha_mant: { type: string, format: date-time }
+        descripcion_mant: { type: ["string", "null"] }
+        id_habi: { type: integer }
+        id_emple: { type: integer }
+        id_estado_maes: { type: integer }
+
+    # ── HISTORIAL MANTENIMIENTO ─────────────────────────────────────────────────
+    HistorialMantenimiento:
+      type: object
+      required: [id_hima, fecha_hima, id_mant, id_emple, id_estado_mant]
+      properties:
+        id_hima: { type: integer }
+        fecha_hima: { type: string, format: date-time }
+        observacion_hima: { type: ["string", "null"] }
+        id_mant: { type: integer }
+        id_emple: { type: integer }
+        id_estado_mant: { type: integer }
+        nombre_emple: { type: ["string", "null"] }
+        estado_nombre: { type: ["string", "null"] }
+
+    HistorialInput:
+      type: object
+      required: [fecha_hima, id_mant, id_emple, id_estado_mant]
+      properties:
+        fecha_hima: { type: string, format: date-time }
+        observacion_hima: { type: string }
+        id_mant: { type: integer }
+        id_emple: { type: integer }
+        id_estado_mant: { type: integer }
+
+    HistorialUpdate:
+      type: object
+      properties:
+        fecha_hima: { type: string, format: date-time }
+        observacion_hima: { type: ["string", "null"] }
+        id_mant: { type: integer }
+        id_emple: { type: integer }
+        id_estado_mant: { type: integer }
+
+    # ── DASHBOARD ───────────────────────────────────────────────────────────────
+    DashboardResumen:
+      type: object
+      required: [total_mantenimientos, total_habitaciones, total_empleados, mantenimientos_pendientes, mantenimientos_en_proceso, mantenimientos_completados]
+      properties:
+        total_mantenimientos: { type: integer }
+        total_habitaciones: { type: integer }
+        total_empleados: { type: integer }
+        mantenimientos_pendientes: { type: integer }
+        mantenimientos_en_proceso: { type: integer }
+        mantenimientos_completados: { type: integer }
+
+    ConteoEstado:
+      type: object
+      required: [estado, descripcion, cantidad]
+      properties:
+        estado: { type: integer }
+        descripcion: { type: string }
+        cantidad: { type: integer }
+
+    ActividadItem:
+      type: object
+      required: [id_mant, fecha_mant, descripcion_mant, numero_habi, nombre_emple, estado_nombre]
+      properties:
+        id_mant: { type: integer }
+        fecha_mant: { type: string, format: date-time }
+        descripcion_mant: { type: ["string", "null"] }
+        numero_habi: { type: integer }
+        nombre_emple: { type: string }
+        estado_nombre: { type: string }
+
+    EmpleadoStats:
+      type: object
+      required: [id_emple, nombre_emple, cargo_nombre, total_mantenimientos, completados, en_proceso]
+      properties:
+        id_emple: { type: integer }
+        nombre_emple: { type: string }
+        cargo_nombre: { type: ["string", "null"] }
+        total_mantenimientos: { type: integer }
+        completados: { type: integer }
+        en_proceso: { type: integer }
+
+    HabitacionEstado:
+      type: object
+      required: [id_habi, numero_habi, tipo_nombre]
+      properties:
+        id_habi: { type: integer }
+        numero_habi: { type: integer }
+        tipo_nombre: { type: ["string", "null"] }
+        ultimo_estado: { type: ["string", "null"] }
+        ultimo_mantenimiento: { type: ["string", "null"] }
+        total_mantenimientos: { type: integer }
