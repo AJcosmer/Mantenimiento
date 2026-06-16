@@ -39,10 +39,10 @@ export default function Dashboard() {
 
       {/* ── PANEL DE ALERTAS (Trigger 1) ─────────────────────────────── */}
       {!isLoadingAlertas && alertasList.length > 0 && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 space-y-3">
+        <div className="rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 p-4 space-y-3">
           <div className="flex items-center gap-2">
-            <BellRing className="h-5 w-5 text-amber-600 animate-pulse" />
-            <h2 className="font-semibold text-amber-800 text-sm">
+            <BellRing className="h-5 w-5 text-amber-600 dark:text-amber-400 animate-pulse" />
+            <h2 className="font-semibold text-amber-800 dark:text-amber-300 text-sm">
               {alertasList.length} alerta{alertasList.length > 1 ? "s" : ""} activa{alertasList.length > 1 ? "s" : ""} — mantenimientos pendientes sin atender
             </h2>
           </div>
@@ -50,7 +50,7 @@ export default function Dashboard() {
             {alertasList.map((a) => (
               <div
                 key={a.id_alerta as number}
-                className="flex items-center justify-between rounded-lg bg-white border border-amber-100 px-4 py-2.5 shadow-sm"
+                className="flex items-center justify-between rounded-lg bg-white dark:bg-amber-900/20 border border-amber-100 dark:border-amber-700/50 px-4 py-2.5 shadow-sm"
                 data-testid={`alerta-${a.id_alerta}`}
               >
                 <div className="flex items-center gap-3 min-w-0">
