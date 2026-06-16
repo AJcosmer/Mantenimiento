@@ -1,20 +1,23 @@
 import { ReactNode } from "react";
 import { Link, useLocation } from "wouter";
-import { 
-  LayoutDashboard, 
-  Wrench, 
-  History, 
-  DoorClosed, 
-  Users, 
-  Settings, 
+import {
+  LayoutDashboard,
+  Wrench,
+  History,
+  DoorClosed,
+  Users,
+  Settings,
   FileText,
-  Hotel
+  Hotel,
+  Sun,
+  Moon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   Sidebar,
   SidebarContent,
   SidebarHeader,
+  SidebarFooter,
   SidebarGroup,
   SidebarGroupLabel,
   SidebarMenu,
@@ -23,6 +26,8 @@ import {
   SidebarProvider,
   SidebarInset,
 } from "@/components/ui/sidebar";
+import { useTheme } from "@/hooks/use-theme";
+import { Button } from "@/components/ui/button";
 
 const NAV_ITEMS = [
   { title: "Dashboard", href: "/", icon: LayoutDashboard },
@@ -36,6 +41,7 @@ const NAV_ITEMS = [
 
 export default function AppLayout({ children }: { children: ReactNode }) {
   const [location] = useLocation();
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <SidebarProvider>
@@ -52,6 +58,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
               </div>
             </div>
           </SidebarHeader>
+
           <SidebarContent className="px-4 py-4">
             <SidebarGroup>
               <SidebarGroupLabel className="text-xs font-semibold uppercase tracking-wider text-sidebar-foreground/60 mb-2">
@@ -75,7 +82,28 @@ export default function AppLayout({ children }: { children: ReactNode }) {
               </SidebarMenu>
             </SidebarGroup>
           </SidebarContent>
+
+          <SidebarFooter className="px-4 py-4 border-t border-sidebar-border">
+            <Button
+              variant="ghost"
+              className="w-full justify-start gap-3 text-sidebar-foreground/80 hover:text-sidebar-foreground hover:bg-sidebar-accent font-medium"
+              onClick={toggleTheme}
+            >
+              {theme === "dark" ? (
+                <>
+                  <Sun className="h-4 w-4" />
+                  <span>Modo claro</span>
+                </>
+              ) : (
+                <>
+                  <Moon className="h-4 w-4" />
+                  <span>Modo oscuro</span>
+                </>
+              )}
+            </Button>
+          </SidebarFooter>
         </Sidebar>
+
         <SidebarInset className="flex-1 flex flex-col min-w-0 bg-background overflow-hidden">
           <main className="flex-1 overflow-auto">
             {children}
