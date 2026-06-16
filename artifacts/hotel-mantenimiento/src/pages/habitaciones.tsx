@@ -59,15 +59,19 @@ export default function HabitacionesPage() {
   }
 
   async function onSubmit(values: HabiForm) {
-    if (editId !== null) {
-      await update.mutateAsync({ id: editId, data: values });
-      toast({ title: "Habitación actualizada" });
-    } else {
-      await create.mutateAsync({ data: values });
-      toast({ title: "Habitación creada" });
+    try {
+      if (editId !== null) {
+        await update.mutateAsync({ id: editId, data: values });
+        toast({ title: "Habitación actualizada" });
+      } else {
+        await create.mutateAsync({ data: values });
+        toast({ title: "Habitación creada" });
+      }
+      qc.invalidateQueries({ queryKey: getListHabitacionesQueryKey() });
+      setDialogOpen(false);
+    } catch {
+      toast({ title: "Error al guardar", description: "Revisa los datos e intenta de nuevo.", variant: "destructive" });
     }
-    qc.invalidateQueries({ queryKey: getListHabitacionesQueryKey() });
-    setDialogOpen(false);
   }
 
   async function confirmDelete() {
@@ -105,7 +109,7 @@ export default function HabitacionesPage() {
                       <div className="p-2 rounded-lg bg-primary/10">
                         <DoorClosed className="h-5 w-5 text-primary" />
                       </div>
-                      <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="flex gap-1">
                         <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => openEdit(h)} data-testid={`button-edit-habi-${h.id_habi}`}>
                           <Pencil className="h-3.5 w-3.5" />
                         </Button>
